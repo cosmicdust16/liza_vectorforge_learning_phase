@@ -48,3 +48,22 @@ multimodel embeddings - can also add images
 ## PCA
 
 principal component analysis -  technique used to reduce the number of dimensions in data while keeping as much information as possible
+
+
+# VECTOR DATABASE ARCHITECTURE
+
+## write path
+
+raw data -> embedding model generates vectors -> vectors and metadata stored -> index updated
+
+## storage
+
+vectors are stored with their original data or a reference to it, along with metadata
+
+## index
+
+vector index organizes vectors to make similarity search faster
+
+## query path
+
+user query -> embedding model generates query vector -> vector index finds similar vectors -> metadata filters applied -> top k results returned
