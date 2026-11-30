@@ -7,7 +7,7 @@ A C++17 in-memory vector search engine.
 ## Progress
 
 - [x] Created the starter project
-- [ ] Build vector storage
+- [x] Build vector storage
 - [ ] Add distance formulas
 - [ ] Add search
 - [ ] Add logging and recovery
