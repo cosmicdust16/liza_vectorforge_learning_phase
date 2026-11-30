@@ -31,3 +31,21 @@ bool Store::erase(const string& id){
     return vectors.erase(id)>0;
     //erase returns how many items it deleted: 1 if found, 0 if missing.
 }
+
+bool Store::getVector(const string& id, vector<double>& result) const{
+    auto it = vectors.find(id);
+    if(it == vectors.end())
+        return false;
+    else{
+        result = it->second;
+        return true;
+    }
+}
+
+const unordered_map<string, vector<double>>& Store::getAllVectors() const{
+    return vectors;
+}
+
+size_t Store::getDimension() const{
+    return dimension;
+}
