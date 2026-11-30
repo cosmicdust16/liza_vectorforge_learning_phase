@@ -49,3 +49,7 @@ const unordered_map<string, vector<double>>& Store::getAllVectors() const{
 size_t Store::getDimension() const{
     return dimension;
 }
+
+void Store::clear(){
+    vectors.clear();
+}
