@@ -1,6 +1,5 @@
 //owns vectors in memory and enforces one fixed dimension
 #pragma once
-#include <iostream>
 #include <string>
 #include <vector>
 #include <unordered_map>
@@ -14,7 +13,7 @@ class Store{
         Store(size_t dimension);
         bool insertUpdate(const string& id, const vector<double>& values);
         bool erase(const string& id);
-        size_t size();
+        size_t size() const; //const makes it a read onnly function
 
 
 };
