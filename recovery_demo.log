@@ -1,0 +1,7 @@
+1 INSERT apple 1 2 3
+2 INSERT banana 4 5 6
+3 INSERT cherry 7 8 9
+4 INSERT date 10 11 12
+5 INSERT elderberry 13 14 15
+6 DELETE banana
+7 DELETE date

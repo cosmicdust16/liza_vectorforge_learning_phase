@@ -1,47 +1,72 @@
 #include <iostream>
+#include <vector>
+#include "EventLog.h"
 #include "Store.h"
-#include "DistanceMetric.h"
-#include "Search.h"
+
 using namespace std;
-void printResults(const vector<searchResult>& results) {
-    for (const searchResult& result : results) {
-        cout << result.id
-             << " | score: "
-             << result.score
-             << endl;
+
+void printVector(const vector<double>& values) {
+    for (double value : values) {
+        cout << value << " ";
     }
+
+    cout << endl;
 }
 
 int main() {
-    Store store(2);
+    // First program session: write operations into the log.
+    {
+        EventLog log("recovery_demo.log");
 
-    store.insertUpdate("A", {0.0, 0.0});
-    store.insertUpdate("B", {1.0, 1.0});
-    store.insertUpdate("C", {2.0, 2.0});
-    store.insertUpdate("D", {3.0, 3.0});
-    store.insertUpdate("E", {4.0, 4.0});
+        log.appendInsert("apple", {1.0, 2.0, 3.0});
+        log.appendInsert("banana", {4.0, 5.0, 6.0});
+        log.appendInsert("cherry", {7.0, 8.0, 9.0});
+        log.appendInsert("date", {10.0, 11.0, 12.0});
+        log.appendInsert("elderberry", {13.0, 14.0, 15.0});
 
-    L2Distance l2;
-    Search search;
+        log.appendDelete("banana");
+        log.appendDelete("date");
 
-    vector<double> query = {1.0, 1.0};
+        cout << "Log records written." << endl;
+    }
 
-    cout << "Top 3 closest vectors to [1, 1]:" << endl;
+    // The first EventLog object is destroyed here.
+    // Its file closes automatically.
 
-    vector<searchResult> results =
-        search.topK(store, l2, query, 3);
+    // Second program session: start with an empty Store and recover it.
+    Store recoveredStore(3);
+    EventLog recoveryLog("recovery_demo.log");
 
-    printResults(results);
+    if (recoveryLog.recover(recoveredStore)) {
+        cout << "Recovery succeeded." << endl;
+    } else {
+        cout << "Recovery failed." << endl;
+        return 1;
+    }
 
-    cout << endl;
-    cout << "Search with k = 0:" << endl;
-
-    vector<searchResult> emptyResults =
-        search.topK(store, l2, query, 0);
-
-    cout << "Result count: "
-         << emptyResults.size()
+    cout << "Recovered vector count: "
+         << recoveredStore.size()
          << endl;
+
+    vector<double> result;
+
+    if (recoveredStore.getVector("apple", result)) {
+        cout << "Apple: ";
+        printVector(result);
+    }
+
+    if (!recoveredStore.getVector("banana", result)) {
+        cout << "Banana was deleted correctly." << endl;
+    }
+
+    if (!recoveredStore.getVector("date", result)) {
+        cout << "Date was deleted correctly." << endl;
+    }
+
+    if (recoveredStore.getVector("elderberry", result)) {
+        cout << "Elderberry: ";
+        printVector(result);
+    }
 
     return 0;
 }
