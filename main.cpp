@@ -1,72 +1,65 @@
 #include <iostream>
 #include <vector>
-#include "EventLog.h"
-#include "Store.h"
+
+#include "DistanceMetric.h"
+#include "VectorEngine.h"
 
 using namespace std;
 
-void printVector(const vector<double>& values) {
-    for (double value : values) {
-        cout << value << " ";
+void printResults(const vector<searchResult>& results) {
+    for (const searchResult& result : results) {
+        cout << result.id
+             << " | score: "
+             << result.score
+             << endl;
     }
-
-    cout << endl;
 }
 
 int main() {
-    // First program session: write operations into the log.
+    L2Distance l2;
+
+    vector<searchResult> resultsBeforeRestart;
+
+    // First engine: insert five vectors and delete two.
     {
-        EventLog log("recovery_demo.log");
+        VectorEngine engine(3, l2, "engine_demo.log");
 
-        log.appendInsert("apple", {1.0, 2.0, 3.0});
-        log.appendInsert("banana", {4.0, 5.0, 6.0});
-        log.appendInsert("cherry", {7.0, 8.0, 9.0});
-        log.appendInsert("date", {10.0, 11.0, 12.0});
-        log.appendInsert("elderberry", {13.0, 14.0, 15.0});
+        engine.insert("apple", {1.0, 2.0, 3.0});
+        engine.insert("banana", {2.0, 3.0, 4.0});
+        engine.insert("cherry", {3.0, 4.0, 5.0});
+        engine.insert("date", {4.0, 5.0, 6.0});
+        engine.insert("elderberry", {5.0, 6.0, 7.0});
 
-        log.appendDelete("banana");
-        log.appendDelete("date");
+        engine.erase("banana");
+        engine.erase("date");
 
-        cout << "Log records written." << endl;
+        cout << "Vectors before restart: "
+             << engine.size()
+             << endl;
+
+        resultsBeforeRestart = engine.searchTopK({1.0, 2.0, 3.0}, 3);
+
+        cout << "\nSearch before restart:" << endl;
+        printResults(resultsBeforeRestart);
     }
 
-    // The first EventLog object is destroyed here.
-    // Its file closes automatically.
+    // The first engine is now destroyed. Its log file closes.
+    VectorEngine recoveredEngine(3, l2, "engine_demo.log");
 
-    // Second program session: start with an empty Store and recover it.
-    Store recoveredStore(3);
-    EventLog recoveryLog("recovery_demo.log");
-
-    if (recoveryLog.recover(recoveredStore)) {
-        cout << "Recovery succeeded." << endl;
-    } else {
+    if (!recoveredEngine.recover()) {
         cout << "Recovery failed." << endl;
         return 1;
     }
 
-    cout << "Recovered vector count: "
-         << recoveredStore.size()
+    cout << "\nVectors after recovery: "
+         << recoveredEngine.size()
          << endl;
 
-    vector<double> result;
+    vector<searchResult> resultsAfterRecovery =
+        recoveredEngine.searchTopK({1.0, 2.0, 3.0}, 3);
 
-    if (recoveredStore.getVector("apple", result)) {
-        cout << "Apple: ";
-        printVector(result);
-    }
-
-    if (!recoveredStore.getVector("banana", result)) {
-        cout << "Banana was deleted correctly." << endl;
-    }
-
-    if (!recoveredStore.getVector("date", result)) {
-        cout << "Date was deleted correctly." << endl;
-    }
-
-    if (recoveredStore.getVector("elderberry", result)) {
-        cout << "Elderberry: ";
-        printVector(result);
-    }
+    cout << "\nSearch after recovery:" << endl;
+    printResults(resultsAfterRecovery);
 
     return 0;
 }
