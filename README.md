@@ -1,57 +1,53 @@
 # liza_vectorforge_learning_phase
 # Mini-VectorForge
+The engine stores vectors, supports multiple distance metrics, lets you search for the closest matches, and can recover its state from an append-only log file.
 
-A C++17 in-memory vector search engine built using OOP principles.
+- insert and update vectors using ID
+- delete vectors
+- search for top-k closest vectors
+- distance metrics:
+  - L2 
+  - cosine
+  - dot product
+- event logging for insertion and deletion
+- recovery from the log
+- CLI
+- tests
 
-## Features
+## Project structure
 
-- Fixed-dimension vector storage
-- Insert, update, and delete by ID
-- Top-K nearest-neighbor search
-- Multiple distance metrics:
-  - L2 (Euclidean)
-  - Cosine Distance
-  - Dot Product Distance
-- Append-only event logging
-- Recovery from log replay
-- Interactive CLI
-- Automated test suite
-
-## Architecture
-
-| Component | Responsibility |
-|------------|---------------|
-| Store | Owns and manages vectors |
-| DistanceMetric | Abstract distance interface |
-| L2Distance / Cosine / DotProduct | Metric implementations |
-| Search | Top-K search logic |
-| EventLog | Persistent operation log |
-| VectorEngine | Coordinates all components |
-| CLI | User interaction layer |
+- `Store` - manages vectors in memory
+- `DistanceMetric` - abstract interface for distance calculations
+- `L2Distance`, `Cosine`, `DotProduct` - metric implementations
+- `Search` - top-k search logic
+- `EventLog` - logging and recovery
+- `VectorEngine` - ties everything together
+- `main.cpp` - CLI
+- `tests.cpp` - test cases
 
 ## Build
 
 ### CLI
 
-```bash
-g++ -std=c++17 Store.cpp DistanceMetric.cpp Search.cpp EventLog.cpp VectorEngine.cpp main.cpp -o vectorforge
+```
+g++ Store.cpp DistanceMetric.cpp Search.cpp EventLog.cpp VectorEngine.cpp main.cpp -o vectorforge
 ```
 
 ### Tests
 
-```bash
-g++ -std=c++17 Store.cpp DistanceMetric.cpp Search.cpp EventLog.cpp VectorEngine.cpp tests.cpp -o tests
+```
+g++ Store.cpp DistanceMetric.cpp Search.cpp EventLog.cpp VectorEngine.cpp tests.cpp -o tests
 ```
 
-## Run
+## Run CLI
 
-```bash
+```
 ./vectorforge
 ```
 
-### Commands
+commands for CLI:
 
-```text
+```
 INSERT <id> <v1> <v2> ... <vn>
 DELETE <id>
 SEARCH <k> <q1> <q2> ... <qn>
@@ -59,17 +55,13 @@ RECOVER
 QUIT
 ```
 
-## Run Tests
+## Run tests
 
-```bash
+```
 ./tests
 ```
 
-Expected output:
-
-```text
-All tests passed.
-```
+if the tests pass, "All tests passed" must be printed
 
 ## Progress
 
