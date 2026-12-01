@@ -19,5 +19,4 @@ class EventLog{
         bool appendInsert(const string& id, const vector<double>& values);
         bool appendDelete(const string&id);
         bool recover(Store& store);
-
 };
