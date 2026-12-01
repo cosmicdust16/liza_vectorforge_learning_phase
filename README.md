@@ -11,5 +11,5 @@ A C++17 in-memory vector search engine.
 - [x] Add distance formulas
 - [x] Add search
 - [x] Add logging and recovery
-- [ ] Add CLI
+- [x] Add CLI
 - [ ] Add tests
