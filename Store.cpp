@@ -53,3 +53,6 @@ size_t Store::getDimension() const{
 void Store::clear(){
     vectors.clear();
 }
+bool Store::contains(const string& id){
+    return vectors.find(id)!=vectors.end();
+}

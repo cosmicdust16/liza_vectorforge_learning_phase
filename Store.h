@@ -17,4 +17,5 @@ class Store{
         const unordered_map<string, vector<double>>& getAllVectors() const;//lets the future search code visit every stored ID and vector.
         size_t getDimension() const;//lets the future search code validate the query vector
         void clear();
+        bool contains(const string& id);
 };
