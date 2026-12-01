@@ -10,6 +10,6 @@ A C++17 in-memory vector search engine.
 - [x] Build vector storage
 - [x] Add distance formulas
 - [x] Add search
-- [ ] Add logging and recovery
+- [x] Add logging and recovery
 - [ ] Add CLI
 - [ ] Add tests
